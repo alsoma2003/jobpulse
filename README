@@ -1,0 +1,155 @@
+# JobPulse 📊💼  
+**End-to-end Job Market Analytics Platform**
+
+JobPulse is a full-stack project that ingests raw job posting data, transforms it into an analytical PostgreSQL schema, exposes it via a FastAPI backend, and visualizes insights through a clean Next.js dashboard.
+
+
+---
+
+## 🚀 Tech Stack
+
+### Backend / Data
+- Python 3.11+
+- FastAPI
+- PostgreSQL (Dockerized)
+- psycopg (Postgres driver)
+- SQL (Star Schema / Analytics Queries)
+
+### Frontend
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Server Components
+- Recharts (Charts)
+
+### DevOps
+- Docker & Docker Compose
+- Environment Variables
+- REST APIs
+
+---
+
+## 🏗️ Architecture Overview
+
+Raw Job Data (JSON / JSONL)  
+→ ETL Ingestion (Python)  
+→ PostgreSQL (Staging, Dimensions, Facts)  
+→ FastAPI Analytics API  
+→ Next.js Dashboard
+
+---
+
+## 🧠 Data Model (Analytics-Oriented)
+
+- fact_job_posting  
+- dim_company  
+- dim_location  
+- dim_skill  
+- bridge_job_skill  
+
+Designed using **data warehouse best practices** for efficient analytics and aggregations.
+
+---
+
+## 📥 ETL Features
+
+- Automatic schema creation
+- Idempotent UPSERT logic
+- Supports small and large datasets
+- Safe handling of missing / nullable fields
+- Designed for scalability
+
+### Ingestion Endpoints
+- POST /ingest/run – sample dataset
+- POST /ingest/run_big – large dataset
+
+---
+
+## 📊 Analytics Endpoints
+
+- GET /jobs – paginated job listings with filters
+- GET /analytics/top-companies
+- GET /analytics/top-locations
+- GET /analytics/top-skills
+
+Features:
+- Filtering by company, skill, country, city
+- Pagination
+- SQL aggregations (COUNT, GROUP BY, joins)
+
+---
+
+## 🖥️ Frontend Features
+
+### Job Listings
+- Clean, professional table UI
+- Filterable via URL query parameters
+- Server-side data fetching
+
+### Analytics Dashboard
+- Top Companies (bar chart + table)
+- Top Locations
+- Top Skills
+- Click-through navigation from analytics to filtered job listings
+
+---
+
+## 🧪 Local Setup
+
+### 1️⃣ Clone Repository
+```bash
+git clone https://github.com/your-username/jobpulse.git
+cd jobpulse
+```
+
+### 2️⃣ Start PostgreSQL
+```bash
+docker compose up -d
+```
+
+### 3️⃣ Backend
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn src.main:app --reload
+```
+
+API available at:
+- http://127.0.0.1:8000/docs
+
+### 4️⃣ Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+App available at:
+- http://localhost:3000
+
+---
+
+## 🔐 Environment Variables
+
+### Backend (.env)
+```env
+DB_HOST=localhost
+DB_PORT=5433
+DB_NAME=jobpulse
+DB_USER=jobpulse_user
+DB_PASSWORD=jobpulse_pass
+```
+
+### Frontend (.env.local)
+```env
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+```
+
+## 👤 Author
+
+Alejandro Mora  
+Data & Software Engineering Portfolio Project
+
+---

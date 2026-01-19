@@ -1,0 +1,32 @@
+[
+  {
+    "source": "linkedin",
+    "source_post_id": "lnk-001",
+    "title": "Junior Data Engineer",
+    "company": "TechCorp",
+    "country": "USA",
+    "city": "New York",
+    "skills": ["python", "sql", "postgres"],
+    "level": "junior",
+    "employment_type": "full-time",
+    "salary_min": 60000,
+    "salary_max": 80000,
+    "currency": "USD",
+    "posted_at": "2026-01-10T10:00:00Z"
+  },
+  {
+    "source": "indeed",
+    "source_post_id": "ind-002",
+    "title": "Software Engineer",
+    "company": "DataWorks",
+    "country": "Canada",
+    "city": "Toronto",
+    "skills": ["python", "fastapi", "sql"],
+    "level": "mid",
+    "employment_type": "full-time",
+    "salary_min": 85000,
+    "salary_max": 110000,
+    "currency": "CAD",
+    "posted_at": "2026-01-11T09:30:00Z"
+  }
+]

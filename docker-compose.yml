@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: jobpulse_postgres
+    environment:
+      POSTGRES_DB: jobpulse
+      POSTGRES_USER: jobpulse_user
+      POSTGRES_PASSWORD: jobpulse_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
